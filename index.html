@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A state-of-the-art interactive calculator for Indian Payroll and Statutory Compliance, featuring dynamic formulas, slide-simulators, and interactive compliance calendar.">
+  <title>Indian Payroll Compliance Calculator // Statutory Compliance Hub</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet link -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- S3 Skill Nation Splash Screen Overlay -->
+  <div id="splashScreenOverlay" class="splash-screen">
+    <div class="splash-content">
+      <svg class="s3-logo-svg splash-logo" viewBox="0 0 260 165" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 320px; height: auto;">
+        <!-- Logo Mark (S3 + Silhouette) -->
+        <!-- S (Blue) -->
+        <text x="15" y="70" font-family="'Space Grotesk', sans-serif" font-size="76" font-weight="800" fill="#003cd2">S</text>
+        <!-- 3 (Orange) -->
+        <text x="65" y="70" font-family="'Space Grotesk', sans-serif" font-size="76" font-weight="800" fill="#ff6c02">3</text>
+        <!-- Silhouette -->
+        <circle cx="168" cy="25" r="10" fill="var(--logo-silhouette)" />
+        <path d="M132 37 C144 33 156 33 164 33 C172 33 178 37 184 41 C190 45 201 37 207 25 C204 34 204 43 198 50 C192 57 177 74 157 77 C145 79 136 62 132 37 Z" fill="var(--logo-silhouette)" />
+        <!-- Star (Orange) -->
+        <path d="M211 12 L214 18 L221 18.5 L216 23 L217 30 L212 27 L207 30 L208 23 L203 18.5 L210 18 Z" fill="#ff6c02" />
+        
+        <!-- INDIAN PAYROLL COMPLIANCE CALCULATOR (Two Lines Stacked) -->
+        <text x="125" y="112" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800" fill="var(--logo-primary)" text-anchor="middle" letter-spacing="0.5">INDIAN PAYROLL</text>
+        <text x="125" y="128" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="800" fill="var(--logo-primary)" text-anchor="middle" letter-spacing="0.5">COMPLIANCE CALCULATOR</text>
+        
+        <!-- Tagline: LEARN • GROW • SUCCEED -->
+        <text x="125" y="150" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5">
+          <tspan fill="var(--logo-primary)">LEARN</tspan>
+          <tspan fill="#ff6c02"> • </tspan>
+          <tspan fill="#ff6c02">GROW</tspan>
+          <tspan fill="var(--logo-primary)"> • </tspan>
+          <tspan fill="var(--logo-primary)">SUCCEED</tspan>
+        </text>
+      </svg>
+      <div class="loader-container">
+        <div class="splash-loader"></div>
+        <p class="loader-text">Loading S3 Skill Nation Payroll Engine...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Particle Background Canvas -->
+  <canvas id="particlesCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="mainSidebar">
+      <div class="sidebar-logo">
+        <svg class="s3-logo-svg" viewBox="0 0 260 165" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-width: 180px; margin: 0 auto; display: block;">
+          <!-- Logo Mark (S3 + Silhouette) -->
+          <!-- S (Blue) -->
+          <text x="15" y="70" font-family="'Space Grotesk', sans-serif" font-size="76" font-weight="800" fill="#003cd2">S</text>
+          <!-- 3 (Orange) -->
+          <text x="65" y="70" font-family="'Space Grotesk', sans-serif" font-size="76" font-weight="800" fill="#ff6c02">3</text>
+          <!-- Silhouette -->
+          <circle cx="168" cy="25" r="10" fill="var(--logo-silhouette)" />
+          <path d="M132 37 C144 33 156 33 164 33 C172 33 178 37 184 41 C190 45 201 37 207 25 C204 34 204 43 198 50 C192 57 177 74 157 77 C145 79 136 62 132 37 Z" fill="var(--logo-silhouette)" />
+          <!-- Star (Orange) -->
+          <path d="M211 12 L214 18 L221 18.5 L216 23 L217 30 L212 27 L207 30 L208 23 L203 18.5 L210 18 Z" fill="#ff6c02" />
+          
+          <!-- INDIAN PAYROLL COMPLIANCE CALCULATOR (Two Lines Stacked) -->
+          <text x="125" y="112" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800" fill="var(--logo-primary)" text-anchor="middle" letter-spacing="0.5">INDIAN PAYROLL</text>
+          <text x="125" y="128" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="800" fill="var(--logo-primary)" text-anchor="middle" letter-spacing="0.5">COMPLIANCE CALCULATOR</text>
+          
+          <!-- Tagline: LEARN • GROW • SUCCEED -->
+          <text x="125" y="150" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5">
+            <tspan fill="var(--logo-primary)">LEARN</tspan>
+            <tspan fill="#ff6c02"> • </tspan>
+            <tspan fill="#ff6c02">GROW</tspan>
+            <tspan fill="var(--logo-primary)"> • </tspan>
+            <tspan fill="var(--logo-primary)">SUCCEED</tspan>
+          </text>
+        </svg>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard" id="btnTabDashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="simulator" id="btnTabSimulator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Salary Simulator</span>
+        </button>
+        <button class="nav-item" data-tab="calendar" id="btnTabCalendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Compliance Hub</span>
+        </button>
+        <button class="nav-item" data-tab="generator" id="btnTabGenerator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Smart Generator</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="compliance-badge">
+          <div class="badge-dot animate-pulse"></div>
+          <span>FY 2026-27 Compliant</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <h1 id="pageTitle">Compliance Dashboard</h1>
+          <p id="pageSubTitle" class="text-muted">Real-time statutory metrics & salary insights</p>
+        </div>
+        <div class="header-right">
+          <div class="quick-calculator-summary" style="margin-right: 15px;">
+            <span class="qs-label">Active Net Salary:</span>
+            <span class="qs-value" id="headerNetSalary">₹0.00</span>
+          </div>
+          <button class="glass-toggle" id="glassToggler" aria-label="Toggle Glass Mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polygon points="2 17 12 22 22 17"/><polygon points="2 12 12 17 22 12"/></svg>
+            <span class="gt-label">Glass Mode: ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Tab Content Container -->
+      <div class="tab-content-container">
+
+        <!-- TAB: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-pane active">
+          <!-- Main Stats Grid -->
+          <div class="stats-grid pending-calc">
+            <div class="stat-card glass-panel glow-blue" id="cardCTC">
+              <div class="stat-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Annual CTC</h3>
+                <p class="stat-value" id="dashCTC">₹0.00</p>
+                <span class="stat-trend trend-up">Dynamic Target</span>
+              </div>
+            </div>
+
+            <div class="stat-card glass-panel glow-purple" id="cardGross">
+              <div class="stat-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Monthly Gross</h3>
+                <p class="stat-value" id="dashGross">₹0.00</p>
+                <span class="stat-trend">Sum of Earnings</span>
+              </div>
+            </div>
+
+            <div class="stat-card glass-panel glow-green" id="cardNet">
+              <div class="stat-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Take-Home Net</h3>
+                <p class="stat-value" id="dashNet">₹0.00</p>
+                <span class="stat-trend trend-up" id="dashNetPercentage">0.0% of Gross</span>
+              </div>
+            </div>
+
+            <div class="stat-card glass-panel glow-red" id="cardDeductions">
+              <div class="stat-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Deductions</h3>
+                <p class="stat-value" id="dashDeductions">₹0.00</p>
+                <span class="stat-trend trend-down" id="dashDeductionsPercentage">0.0% of Gross</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Dashboard Visualizer -->
+          <div class="dashboard-visuals-row">
+            <div class="visual-card main-chart-card glass-panel pending-calc">
+              <div class="card-header">
+                <h2>Salary Allocation Breakdown</h2>
+                <p class="card-subtitle">Visual split of your CTC components</p>
+              </div>
+              <div class="chart-content">
+                <div class="chart-canvas-container">
+                  <svg id="donutChartSvg" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="80" fill="transparent" stroke="var(--border-color)" stroke-width="15" />
+                    <!-- Animated Donut segments will be injected via JS -->
+                    <circle id="donutSegmentNet" cx="100" cy="100" r="80" fill="transparent" stroke="var(--emerald)" stroke-width="18" stroke-dasharray="502" stroke-dashoffset="502" stroke-linecap="round" />
+                    <circle id="donutSegmentDeduct" cx="100" cy="100" r="80" fill="transparent" stroke="var(--coral)" stroke-width="18" stroke-dasharray="502" stroke-dashoffset="502" stroke-linecap="round" />
+                    <circle id="donutSegmentBenefits" cx="100" cy="100" r="80" fill="transparent" stroke="var(--neon-purple)" stroke-width="18" stroke-dasharray="502" stroke-dashoffset="502" stroke-linecap="round" />
+                    <text x="100" y="95" text-anchor="middle" class="chart-center-lbl">NET SALARY</text>
+                    <text id="donutCenterVal" x="100" y="120" text-anchor="middle" class="chart-center-val">₹0</text>
+                  </svg>
+                </div>
+                <div class="chart-legend" id="donutLegend">
+                  <div class="legend-item">
+                    <span class="legend-color-dot bullet-net"></span>
+                    <span class="legend-name">Net Pay (Take-home)</span>
+                    <span class="legend-value" id="legendNetVal">₹0.00</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color-dot bullet-deduct"></span>
+                    <span class="legend-name">Statutory Deductions (PF/ESI/TDS/PT)</span>
+                    <span class="legend-value" id="legendDeductVal">₹0.00</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color-dot bullet-benefits"></span>
+                    <span class="legend-name">Employer Benefits (PF/Gratuity/Bonus)</span>
+                    <span class="legend-value" id="legendBenefitsVal">₹0.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Alert / Calendar Card -->
+            <div class="visual-card timeline-summary-card glass-panel">
+              <div class="card-header">
+                <h2>Upcoming Compliance Events</h2>
+                <span class="tag tag-alerts" id="complianceAlertCount">0 Alerts</span>
+              </div>
+              <div class="compliance-compact-list" id="compactTimelineList">
+                <!-- Timeline items injected here -->
+              </div>
+              <button class="btn btn-outline full-width" id="btnGoToCalendar">View Statutory Calendar</button>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- TAB: SALARY SIMULATOR -->
+        <section id="tab-simulator" class="tab-pane">
+          <div class="simulator-grid">
+            <!-- Left Panel: Controls / Inputs -->
+            <div class="glass-panel simulator-inputs-card">
+              <div class="section-title-group">
+                <h2>Adjust Compensation</h2>
+                <p>Enter your Annual Cost to Company (CTC) to automatically structure your salary.</p>
+              </div>
+
+              <!-- Simulator Controls Form -->
+              <div class="simulator-controls">
+                
+                <!-- Annual CTC -->
+                <div class="input-control-group">
+                  <div class="icg-label-row">
+                    <label for="rangeCTC">Annual CTC (Cost to Company)</label>
+                    <div class="icg-val-container">
+                      <span class="currency-prefix">₹</span>
+                      <input type="number" id="numCTC" value="1200000" min="120000" max="10000000" step="10000">
+                    </div>
+                  </div>
+                  <input type="range" id="rangeCTC" class="custom-range" min="120000" max="6000000" value="1200000" step="10000">
+                  <span class="range-subtext">Components (Basic, DA, HRA, Allowances, PF, etc.) are automatically split based on statutory Indian tax optimizations</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button class="btn btn-primary full-width" id="btnSubmitCTC" style="margin-top: 10px; margin-bottom: 15px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Submit &amp; Calculate Structure</span>
+                </button>
+
+                <!-- Date of Joining -->
+                <div class="input-control-group">
+                  <div class="icg-label-row">
+                    <label for="dateJoining">Date of Joining</label>
+                  </div>
+                  <input type="date" id="dateJoining" class="custom-select" value="2021-06-01" max="2026-05-30" style="padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; color: var(--text-main); outline: none;">
+                  <span class="range-subtext" id="joiningDateSummary" style="margin-top: 4px; display: block; font-size: 11px; color: var(--text-muted);">Continuous service is calculated automatically till today</span>
+                </div>
+
+                <!-- Gratuity Factor: Years of Service -->
+                <div class="input-control-group">
+                  <div class="icg-label-row">
+                    <label for="rangeYears">Years of Service (For Gratuity)</label>
+                    <div class="icg-val-container">
+                      <input type="number" id="numYears" value="5" min="0" max="50" step="1">
+                      <span class="currency-suffix">Yrs</span>
+                    </div>
+                  </div>
+                  <input type="range" id="rangeYears" class="custom-range" min="0" max="40" value="5" step="1">
+                  <span class="range-subtext">Gratuity is paid when continuous service &ge; 5 years</span>
+                </div>
+
+                <!-- Overtime Controls -->
+                <div class="input-control-row">
+                  <div class="input-control-group flex-1">
+                    <label for="numOTHours">Overtime Hours (Monthly)</label>
+                    <div class="icg-val-container compact">
+                      <input type="number" id="numOTHours" value="0" min="0" max="100">
+                      <span class="currency-suffix">hrs</span>
+                    </div>
+                  </div>
+                  <div class="input-control-group flex-1">
+                    <label for="numWorkingHours">Daily Working Hours</label>
+                    <div class="icg-val-container compact">
+                      <input type="number" id="numWorkingHours" value="8" min="4" max="16">
+                      <span class="currency-suffix">hrs</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Leave LOP Controls -->
+                <div class="input-control-group">
+                  <div class="icg-label-row">
+                    <label for="rangeLeave">Loss of Pay (LOP) Days</label>
+                    <div class="icg-val-container">
+                      <input type="number" id="numLeave" value="0" min="0" max="30" step="0.5">
+                      <span class="currency-suffix">Days</span>
+                    </div>
+                  </div>
+                  <input type="range" id="rangeLeave" class="custom-range" min="0" max="30" value="0" step="0.5">
+                </div>
+
+                <!-- Simplified TDS Auto-estimation Slab -->
+                <div class="input-control-group">
+                  <div class="icg-label-row">
+                    <label for="selTaxRegime">Income Tax Regime (Annual TDS Estimation)</label>
+                  </div>
+                  <select id="selTaxRegime" class="custom-select">
+                    <option value="new">(Recommended) New Tax Regime FY 26-27</option>
+                    <option value="old">Old Tax Regime (Standard Deductions)</option>
+                    <option value="zero">Exempt / No TDS Deduction</option>
+                  </select>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right Panel: Visual Real-time Salary Slip -->
+            <div class="salary-slip-container">
+              <div class="glass-panel salary-slip-card pending-calc" id="payslipCaptureArea">
+                <!-- Watermark logo -->
+                <div class="slip-watermark">CONFIDENTIAL</div>
+
+                <!-- Payslip Header -->
+                <div class="slip-header">
+                  <div class="slip-comp-details">
+                    <!-- S3 Skill Nation Logo inside Payslip -->
+                    <div class="slip-logo-wrapper" style="margin-bottom: 15px;">
+                      <svg class="s3-logo-svg" viewBox="0 0 260 165" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 90px; width: auto; display: block;">
+                        <!-- Logo Mark (S3 + Silhouette) -->
+                        <!-- S (Blue) -->
+                        <text x="15" y="70" font-family="'Space Grotesk', sans-serif" font-size="76" font-weight="800" fill="#003cd2">S</text>
+                        <!-- 3 (Orange) -->
+                        <text x="65" y="70" font-family="'Space Grotesk', sans-serif" font-size="76" font-weight="800" fill="#ff6c02">3</text>
+                        <!-- Silhouette -->
+                        <circle cx="168" cy="25" r="10" fill="var(--logo-silhouette)" />
+                        <path d="M132 37 C144 33 156 33 164 33 C172 33 178 37 184 41 C190 45 201 37 207 25 C204 34 204 43 198 50 C192 57 177 74 157 77 C145 79 136 62 132 37 Z" fill="var(--logo-silhouette)" />
+                        <!-- Star (Orange) -->
+                        <path d="M211 12 L214 18 L221 18.5 L216 23 L217 30 L212 27 L207 30 L208 23 L203 18.5 L210 18 Z" fill="#ff6c02" />
+                        
+                        <!-- INDIAN PAYROLL COMPLIANCE CALCULATOR (Two Lines Stacked) -->
+                        <text x="125" y="112" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800" fill="var(--logo-primary)" text-anchor="middle" letter-spacing="0.5">INDIAN PAYROLL</text>
+                        <text x="125" y="128" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="800" fill="var(--logo-primary)" text-anchor="middle" letter-spacing="0.5">COMPLIANCE CALCULATOR</text>
+                        
+                        <!-- Tagline: LEARN • GROW • SUCCEED -->
+                        <text x="125" y="150" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5">
+                          <tspan fill="var(--logo-primary)">LEARN</tspan>
+                          <tspan fill="#ff6c02"> • </tspan>
+                          <tspan fill="#ff6c02">GROW</tspan>
+                          <tspan fill="var(--logo-primary)"> • </tspan>
+                          <tspan fill="var(--logo-primary)">SUCCEED</tspan>
+                        </text>
+                      </svg>
+                    </div>
+                    <h3>INDIAN PAYROLL COMPLIANCE CALCULATOR</h3>
+                    <p>Statutory Earnings and Deduction Statement</p>
+                  </div>
+                  <div class="slip-month-details">
+                    <span class="slip-month-lbl">PAYROLL CYCLE</span>
+                    <span class="slip-month-val" id="payslipMonth">MAY 2026</span>
+                  </div>
+                </div>
+
+                <!-- Employee Summary Row -->
+                <div class="slip-meta-row">
+                  <div class="sm-col">
+                    <span class="sm-lbl">Date of Joining:</span>
+                    <span class="sm-val" id="slipJoiningDate">01-Jun-2021</span>
+                  </div>
+                  <div class="sm-col">
+                    <span class="sm-lbl">Total Experience:</span>
+                    <span class="sm-val" id="slipExperienceText">4 Yrs, 11 Mos, 29 Days</span>
+                  </div>
+                  <div class="sm-col">
+                    <span class="sm-lbl">ESI Eligibility:</span>
+                    <span class="sm-val" id="slipEsiEligible">Not Covered</span>
+                  </div>
+                  <div class="sm-col print-hide">
+                    <span class="sm-lbl">Gratuity Accrual:</span>
+                    <span class="sm-val" id="slipGratuityEligible">Eligible</span>
+                  </div>
+                </div>
+
+                <!-- Earnings vs Deductions Split Layout -->
+                <div class="slip-details-grid">
+                  <!-- Earnings -->
+                  <div class="slip-earnings-pane">
+                    <h4 class="pane-title">EARNINGS (Monthly)</h4>
+                    
+                    <div class="slip-row">
+                      <span>Basic Salary</span>
+                      <span class="slip-amount" id="slipBasic">₹0.00</span>
+                    </div>
+                    <div class="slip-row">
+                      <span>Dearness Allowance (DA)</span>
+                      <span class="slip-amount" id="slipDA">₹0.00</span>
+                    </div>
+                    <div class="slip-row">
+                      <span>House Rent Allowance (HRA)</span>
+                      <span class="slip-amount" id="slipHRA">₹0.00</span>
+                    </div>
+                    <div class="slip-row">
+                      <span>Other Allowances</span>
+                      <span class="slip-amount" id="slipAllowances">₹0.00</span>
+                    </div>
+                    <div class="slip-row dynamic-row" id="rowSlipBonus">
+                      <span>Accrued Bonus (Monthly Equivalent)</span>
+                      <span class="slip-amount font-green" id="slipBonus">₹0.00</span>
+                    </div>
+                    <div class="slip-row dynamic-row print-hide" id="rowSlipOT">
+                      <span>Overtime Premium (Double rate)</span>
+                      <span class="slip-amount font-green" id="slipOT">₹0.00</span>
+                    </div>
+                  </div>
+
+                  <!-- Deductions -->
+                  <div class="slip-deductions-pane">
+                    <h4 class="pane-title">STATUTORY DEDUCTIONS</h4>
+                    
+                    <div class="slip-row">
+                      <span>Employee Provident Fund (PF) (12%)</span>
+                      <span class="slip-amount font-red" id="slipPF">₹0.00</span>
+                    </div>
+                    <div class="slip-row" id="rowSlipESI">
+                      <span>Employee State Insurance (ESI) (0.75%)</span>
+                      <span class="slip-amount font-red" id="slipESI">₹0.00</span>
+                    </div>
+                    <div class="slip-row">
+                      <span>Tax Deducted at Source (TDS)</span>
+                      <span class="slip-amount font-red" id="slipTDS">₹0.00</span>
+                    </div>
+                    <div class="slip-row">
+                      <span>Professional Tax (PT)</span>
+                      <span class="slip-amount font-red" id="slipPT">₹200.00</span>
+                    </div>
+                    <div class="slip-row dynamic-row font-red print-hide" id="rowSlipLOP">
+                      <span>LOP Deduction (Leave LOP)</span>
+                      <span class="slip-amount" id="slipLOP">₹0.00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Totals Section -->
+                <div class="slip-totals-row">
+                  <div class="total-block">
+                    <span class="tb-lbl">GROSS EARNINGS</span>
+                    <span class="tb-val" id="slipGrossTotal">₹0.00</span>
+                  </div>
+                  <div class="total-block">
+                    <span class="tb-lbl">TOTAL DEDUCTIONS</span>
+                    <span class="tb-val font-red" id="slipDeductionTotal">₹0.00</span>
+                  </div>
+                </div>
+
+                <!-- NET SALARY DISPLAY -->
+                <div class="slip-net-banner">
+                  <div class="net-banner-left">
+                    <span class="net-lbl">NET PAY (IN HAND TAKE HOME)</span>
+                    <span class="net-words" id="slipNetInWords">Zero Rupees Only</span>
+                  </div>
+                  <div class="net-banner-right">
+                    <span id="slipNetVal">₹0.00</span>
+                  </div>
+                </div>
+
+                <!-- Employer Contribution / Benefits Accruals -->
+                <div class="slip-employer-accruals">
+                  <h4 class="pane-title">EMPLOYER BENEFIT CONTRIBUTIONS (Over & Above Gross)</h4>
+                  <div class="accrual-row-grid">
+                    <div class="acc-col">
+                      <span class="acc-lbl">Employer PF (12%)</span>
+                      <span class="acc-val" id="slipEmployerPF">₹0.00</span>
+                    </div>
+                    <div class="acc-col" id="colEmployerESI">
+                      <span class="acc-lbl">Employer ESI (3.25%)</span>
+                      <span class="acc-val" id="slipEmployerESI">₹0.00</span>
+                    </div>
+                    <div class="acc-col print-hide">
+                      <span class="acc-lbl">Gratuity Accrual (Monthly)</span>
+                      <span class="acc-val" id="slipGratuity">₹0.00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Compliance signature note -->
+                <div class="slip-footer">
+                  <p>Certified statement generated by Indian Payroll Compliance Calculator matrix. Matches statutory standards of EPFO, ESIC, and Income Tax Department of India.</p>
+                </div>
+              </div>
+
+              <!-- Export Controls -->
+              <div class="slip-actions">
+                <button class="btn btn-primary flex-1" id="btnExportPDF">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                  <span>Download Statement (PDF Style)</span>
+                </button>
+                <button class="btn btn-outline" id="btnResetSimulator">Reset Sliders</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+
+
+
+        <!-- TAB: COMPLIANCE CALENDAR -->
+        <section id="tab-calendar" class="tab-pane">
+          <div class="calendar-layout">
+            <!-- Left Side: Interactive compliance cards -->
+            <div class="calendar-list-pane">
+              <div class="glass-panel pane-title-card">
+                <h2>Statutory Compliance Timeline</h2>
+                <p>Track critical due dates of the Indian Payroll statutory guidelines to avoid legal penalties and late fees.</p>
+              </div>
+
+              <div class="compliance-items-grid">
+                
+                <div class="compliance-event-card glass-panel status-warning" data-event="pf">
+                  <div class="cec-header">
+                    <span class="cec-tag">EPF</span>
+                    <span class="cec-due">Every Month</span>
+                  </div>
+                  <h3>PF Monthly Deposit &amp; ECR filing</h3>
+                  <p>Employers must deposit the employee and employer PF contributions with EPFO before the due date.</p>
+                  <div class="cec-meta">
+                    <span class="meta-label">DUE DATE:</span>
+                    <span class="meta-value text-glow-orange">15th of next month</span>
+                  </div>
+                </div>
+
+                <div class="compliance-event-card glass-panel status-warning" data-event="esi">
+                  <div class="cec-header">
+                    <span class="cec-tag">ESIC</span>
+                    <span class="cec-due">Every Month</span>
+                  </div>
+                  <h3>ESI Monthly Deposit &amp; Filing</h3>
+                  <p>ESIC contributions must be filed and online challan payment completed monthly for eligible staff.</p>
+                  <div class="cec-meta">
+                    <span class="meta-label">DUE DATE:</span>
+                    <span class="meta-value text-glow-orange">15th of next month</span>
+                  </div>
+                </div>
+
+                <div class="compliance-event-card glass-panel status-danger" data-event="tds">
+                  <div class="cec-header">
+                    <span class="cec-tag">Income Tax</span>
+                    <span class="cec-due">Every Month</span>
+                  </div>
+                  <h3>TDS Deposit (Section 192)</h3>
+                  <p>Monthly salary tax withheld must be deposited to the credit of Central Government (Form 281 challan).</p>
+                  <div class="cec-meta">
+                    <span class="meta-label">DUE DATE:</span>
+                    <span class="meta-value text-glow-red">7th of next month</span>
+                  </div>
+                </div>
+
+                <div class="compliance-event-card glass-panel status-success" data-event="f16">
+                  <div class="cec-header">
+                    <span class="cec-tag">Form 16</span>
+                    <span class="cec-due">Annual</span>
+                  </div>
+                  <h3>Issue Form 16 Certificate</h3>
+                  <p>Employers must generate and issue TRACES Form 16 Part A and Part B to employees for annual income tax filing.</p>
+                  <div class="cec-meta">
+                    <span class="meta-label">DUE DATE:</span>
+                    <span class="meta-value text-glow-green">Before 15 June</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right Side: Interactive Calendar Render -->
+            <div class="calendar-visual-pane glass-panel">
+              <div class="calendar-month-selector">
+                <button class="btn-cal-arrow" id="btnCalPrev">&larr;</button>
+                <h3 id="calendarMonthHeader">June 2026</h3>
+                <button class="btn-cal-arrow" id="btnCalNext">&rarr;</button>
+              </div>
+
+              <!-- Calendar Week Headers -->
+              <div class="calendar-grid-header">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+              </div>
+
+              <!-- Calendar Days Grid -->
+              <div class="calendar-grid-days" id="calendarDaysGrid">
+                <!-- Injected via JS -->
+              </div>
+
+              <!-- Interactive Selected Day Event Detail -->
+              <div class="calendar-event-detail" id="calEventDetail">
+                <h4 id="calEventTitle">Select a highlighted compliance date</h4>
+                <p id="calEventDesc">Click on any date marked with colored rings above to view direct compliance actions, statutory forms, and penalties for delay.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SMART GENERATOR -->
+        <section id="tab-generator" class="tab-pane">
+          <div class="simulator-grid">
+            <!-- Left Panel: Controls / Inputs -->
+            <div class="glass-panel simulator-inputs-card">
+              <div class="section-title-group">
+                <h2>Smart Payslip Generator</h2>
+                <p>Upload a company payslip and input your CTC to automatically analyze, match the brand layout, and generate a new compliant slip.</p>
+              </div>
+
+              <div class="simulator-controls">
+                
+                <!-- Upload Zone -->
+                <div class="input-control-group">
+                  <label>Step 1: Upload Existing Salary Slip (PDF / Image)</label>
+                  <div class="dropzone-wrapper" id="dropZoneWrapper">
+                    <div class="dropzone" id="dropZone">
+                      <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      <p class="dropzone-text" id="dropZoneText">Drag &amp; drop your payslip here, or <span class="browse-link">browse</span></p>
+                      <input type="file" id="genFileInput" accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
+                    </div>
+                    <!-- Scanning overlay -->
+                    <div class="scanning-overlay" id="scanningOverlay">
+                      <div class="scanning-laser"></div>
+                      <p class="scanning-text">Analyzing brand &amp; extracting layout...</p>
+                    </div>
+                  </div>
+                  <span class="range-subtext" id="uploadStatusText">Supported formats: PDF, PNG, JPG (e.g. upload a template slip to auto-detect brand layout)</span>
+                </div>
+
+                <!-- Annual CTC -->
+                <div class="input-control-group">
+                  <div class="icg-label-row">
+                    <label for="rangeGenCTC">Step 2: Enter Target Annual CTC</label>
+                    <div class="icg-val-container">
+                      <span class="currency-prefix">₹</span>
+                      <input type="number" id="numGenCTC" value="1200000" min="120000" max="10000000" step="10000">
+                    </div>
+                  </div>
+                  <input type="range" id="rangeGenCTC" class="custom-range" min="120000" max="6000000" value="1200000" step="10000">
+                </div>
+
+                <!-- Company Template Selector (Generic Step 3) -->
+                <div class="input-control-group" id="groupStep3">
+                  <label for="genTemplateSelect">Step 3: Select Template Layout Style</label>
+                  <select id="genTemplateSelect" class="custom-select">
+                    <option value="standard">Standard Corporate Glass</option>
+                    <option value="navy">Classic Navy Accent</option>
+                    <option value="sky">Crisp Sky Accent</option>
+                    <option value="emerald">Modern Emerald Accent</option>
+                    <option value="slate">Slate Slate Accent</option>
+                  </select>
+                </div>
+
+                <!-- Analyze & Generate Button -->
+                <button class="btn btn-primary full-width" id="btnGenerateMatched" style="margin-top: 10px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  <span>Analyze &amp; Generate Matched Payslip</span>
+                </button>
+
+              </div>
+            </div>
+
+            <!-- Right Panel: Matched Output Preview -->
+            <div class="salary-slip-container">
+              <div class="gen-payslip-preview-area" id="genPayslipPreviewArea">
+                <!-- Initial Empty State -->
+                <div class="glass-panel salary-slip-card pending-calc" id="genPayslipPlaceholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 480px; text-align: center; padding: 40px; gap: 20px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:64px;height:64px;color:var(--text-muted);opacity:0.5;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+                  <div>
+                    <h3 style="font-size:18px;font-weight:600;color:var(--text-main);margin-bottom:6px;">Upload &amp; Generate</h3>
+                    <p style="font-size:12px;color:var(--text-muted);max-width:320px;line-height:1.5;">Drag or select a company salary slip, choose your target CTC, and click Generate to see the brand-matched compliant slip here!</p>
+                  </div>
+                </div>
+
+                <!-- Matched Payslip (Rendered Dynamically via JS) -->
+                <div id="genPayslipResult" style="display: none;">
+                  <!-- Dynamically Skinned Payslip Container -->
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="slip-actions" id="genPayslipActions" style="display: none;">
+                <button class="btn btn-primary flex-1" id="btnDownloadGenerated">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Download Matched Statement (PDF Style)</span>
+                </button>
+                <button class="btn btn-outline" id="btnResetGenerator">Reset Generator</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Developer Footer -->
+      <footer class="app-footer">
+        <p>Application developed by <strong>S3 Skill Nation</strong> // All Rights Reserved &copy; 2026</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Confetti / Success Celebration Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- External App JS logic -->
+  <script src="app.js"></script>
+</body>
+</html>
